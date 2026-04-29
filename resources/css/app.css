@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,6 +6,249 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+:root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #13131a;
+    --bg-glass: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #6c63ff;
+    --accent-2: #ff6584;
+    --accent-glow: rgba(108, 99, 255, 0.35);
+    --text-hi: #f0f0ff;
+    --text-mid: #9898b8;
+    --text-lo: #4a4a6a;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+    overscroll-behavior: none;
+    background-color: var(--bg-deep);
+    font-family: "DM Sans", sans-serif;
+    color: var(--text-hi);
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+    font-family: "Syne", sans-serif;
+}
+
+/* Screen transitions */
+.screen-enter {
+    animation: screenSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.screen-fade {
+    animation: screenFade 0.5s ease both;
+}
+
+@keyframes screenSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes screenFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Splash animations */
+@keyframes splashLogo {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(20px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-4px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+@keyframes splashText {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes splashBtn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    70% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+@keyframes shimmer {
+    from {
+        background-position: -200% 0;
+    }
+    to {
+        background-position: 200% 0;
+    }
+}
+@keyframes orbFloat1 {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -20px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 15px) scale(0.95);
+    }
+}
+@keyframes orbFloat2 {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(-25px, 30px) scale(1.05);
+    }
+    66% {
+        transform: translate(20px, -15px) scale(1.1);
+    }
+}
+
+.animate-splash-logo {
+    animation: splashLogo 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.animate-splash-text {
+    animation: splashText 0.6s ease 0.8s both;
+}
+.animate-splash-sub {
+    animation: splashText 0.6s ease 1s both;
+}
+.animate-splash-btn {
+    animation: splashBtn 0.6s ease 1.3s both;
+}
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+.animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+.animate-orb1 {
+    animation: orbFloat1 12s ease-in-out infinite;
+}
+.animate-orb2 {
+    animation: orbFloat2 15s ease-in-out infinite;
+}
+
+/* Glass card */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+}
+
+/* Gradient button */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    box-shadow:
+        0 0 32px var(--accent-glow),
+        0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+.btn-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 16px var(--accent-glow);
+}
+
+/* Input fields */
+.mobile-input {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    color: var(--text-hi);
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+.mobile-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.mobile-input::placeholder {
+    color: var(--text-lo);
+}
+
+/* Error style */
+.field-error {
+    background: rgba(255, 101, 132, 0.1);
+    border-color: rgba(255, 101, 132, 0.5);
+}
+
+/* Shimmer loading */
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Safe area utility */
+.pt-safe {
+    padding-top: max(env(safe-area-inset-top, 0px), 16px);
+}
+.pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
 }
